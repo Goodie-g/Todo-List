@@ -19,12 +19,9 @@ function addTodo() {
     todos = [...todos, createTodo(todoInput.value)];
     console.log(todos);
 
-    todos.forEach((todo) => {
+    for (const todo of todos){
         todoList.innerHTML += `<p>${todo.text}</p>`
-    })
-    // for (const todo of todos){
-    //     todoList.innerHTML = `<p>${todo.text}</p>`
-    // };
+    };
 
     todoInput.value = '';
 }
