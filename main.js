@@ -24,8 +24,9 @@ function renderTodos() {
 
     for (const todo of todos){
         todoList.innerHTML += `
+        <input type="checkbox" class="toggle-btn" data-id="${todo.id}" ${todo.completed ? 'checked' : ''}>
         <div class="todo">
-        <p>${todo.text}</p>
+        <p style="text-decoration:${!todo.completed ? 'none' : 'line-through'}">${todo.text}</p>
         <button id="delete-btn" class="delete-btn" data-id="${todo.id}">delete</button>
         </div>
         `;
@@ -47,19 +48,35 @@ function deleteTodo(id) {
     todos = todos.filter(todo => todo.id !== id);
     saveTodos();
     renderTodos();
+}
+
+function toggleTodo(id) {
+    todos = todos.map(todo => 
+        todo.id === id ? {...todo, completed: !todo.completed} : todo
+
+    );
+    saveTodos();
+    renderTodos();
 
 }
 
 // -- routing
 
 function handleTodoClick(e) {
-    const btn = e.target.closest('button');
-    if (!btn) return;
+    const target = e.target;
+    const checkbox = target.closest('input[type="checkbox"]');
 
-    const id = Number(btn.dataset.id);
+    if (checkbox) {
+        const id = Number(checkbox.dataset.id);
+        toggleTodo(id);
+        return;
+    }
 
-    if (btn.classList.contains('delete-btn')) {
+    const deleteBtn = target.closest('.delete-btn');
+    if (deleteBtn) {
+        const id = Number(deleteBtn.dataset.id);
         deleteTodo(id);
+        return;
     }
 }
 
