@@ -46,8 +46,10 @@ function addTodo() {
 
 function deleteTodo(id) {
     todos = todos.filter(todo => todo.id !== id);
+    localStorage.removeItem(id);
     saveTodos();
     renderTodos();
+    console.log(localStorage.getItem('todos'))
 }
 
 function toggleTodo(id) {
